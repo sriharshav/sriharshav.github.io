@@ -3,8 +3,8 @@
 export const intro = {
   headline: 'I lead industrial AI that helps robots see, decide and act.',
   text: [
-    'As Global R&D Manager at ABB Robotics, I set technology strategy and lead teams across the US, Europe and Asia that turn Physical AI into products for real factories and warehouses. I also lead the ABB Robotics R&D center in Milpitas, California.',
-    'That work builds on 25 years in industrial automation, from commissioning control systems on site to creating the vision platform behind robotic item picking.',
+    'I lead the ABB Robotics R&D center in Milpitas, California, and R&D teams at sites across the US, Europe and Asia. As Global R&D Manager, I bring AI, computer vision and robotics together and take them the whole way: from research and technology strategy, through cloud and edge AI platforms, to products at work in factories and warehouses.',
+    'I’m working toward a future where any factory can teach a robot something new, without an AI expert in the room. Where robots adapt to the real world as it changes, and people are free for the work that needs human judgment and creativity.',
   ],
   highlights: [
     {
