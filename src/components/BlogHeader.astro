@@ -1,0 +1,20 @@
+---
+const tabs = [
+  { href: '/blog/', label: 'All' },
+  { href: '/notes/', label: 'Notes' },
+  { href: '/articles/', label: 'Articles' },
+];
+---
+
+<div class="blog-header">
+  <h1>Blog</h1>
+  <nav aria-label="Blog sections">
+    {
+      tabs.map(({ href, label }) => (
+        <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</div>

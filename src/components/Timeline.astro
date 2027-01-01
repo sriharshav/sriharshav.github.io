@@ -1,0 +1,43 @@
+---
+import { render } from 'astro:content';
+import { formatDate, postUrl, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const items = await Promise.all(
+  Astro.props.posts.map(async (post) => ({
+    post,
+    // Notes appear in full; articles show a title and summary.
+    Content: post.collection === 'notes' ? (await render(post)).Content : undefined,
+  })),
+);
+---
+
+{items.length === 0 && <p class="empty">Nothing published here yet.</p>}
+
+<ol class="timeline">
+  {
+    items.map(({ post, Content }) => (
+      <li class="entry">
+        <div class="rail">
+          <a href={postUrl(post)}>
+            <time datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date, { month: 'short', day: 'numeric', year: 'numeric' })}
+            </time>
+          </a>
+          {post.data.draft && <span class="draft">Draft</span>}
+        </div>
+        {post.collection === 'articles' ? (
+          <article>
+            <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+            <p class="summary">{post.data.description}</p>
+          </article>
+        ) : (
+          <article class="prose">{Content && <Content />}</article>
+        )}
+      </li>
+    ))
+  }
+</ol>

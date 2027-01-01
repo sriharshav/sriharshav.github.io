@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { excerpt, formatDate, getNotes, type Note } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props as { note: Note };
+const { Content } = await render(note);
+const { date, draft } = note.data;
+---
+
+<Base title={excerpt(note.body)} description={excerpt(note.body, 160)} type="article">
+  <article class="single">
+    <h1 class="visually-hidden">{excerpt(note.body)}</h1>
+    <div class="prose note-body"><Content /></div>
+    <p class="meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      {draft && <span class="draft">Draft</span>}
+    </p>
+  </article>
+</Base>

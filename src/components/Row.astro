@@ -1,0 +1,10 @@
+---
+interface Props {
+  when: string;
+}
+---
+
+<li class="entry">
+  <div class="rail">{Astro.props.when}</div>
+  <div><slot /></div>
+</li>

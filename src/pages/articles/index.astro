@@ -1,0 +1,11 @@
+---
+import BlogHeader from '../../components/BlogHeader.astro';
+import Timeline from '../../components/Timeline.astro';
+import Base from '../../layouts/Base.astro';
+import { getArticles } from '../../lib/posts';
+---
+
+<Base title="Articles">
+  <BlogHeader />
+  <Timeline posts={await getArticles()} />
+</Base>
