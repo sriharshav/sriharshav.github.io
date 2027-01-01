@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import photo from '../assets/profile.jpg';
 import Row from '../components/Row.astro';
 import Timeline from '../components/Timeline.astro';
-import { courses, education, experience, intro, patents, work } from '../data/portfolio';
+import { education, experience, intro, patents, work } from '../data/portfolio';
 import Base from '../layouts/Base.astro';
 import { getNotes } from '../lib/posts';
 import { SITE } from '../site';
@@ -102,22 +102,17 @@ const notes = (await getNotes()).slice(0, NOTES_ON_HOME);
     </ol>
   </section>
 
-  {
-    [
-      { id: 'education', heading: 'Education', items: education },
-      { id: 'courses', heading: 'Courses and certificates', items: courses },
-    ].map(({ id, heading, items }) => (
-      <section id={id}>
-        <h2>{heading}</h2>
-        <ol class="timeline compact">
-          {items.map(({ when, title, place }) => (
-            <Row when={when}>
-              <h3>{title}</h3>
-              <p class="place">{place}</p>
-            </Row>
-          ))}
-        </ol>
-      </section>
-    ))
-  }
+  <section id="education">
+    <h2>Education</h2>
+    <ol class="timeline compact">
+      {
+        education.map(({ when, title, place }) => (
+          <Row when={when}>
+            <h3>{title}</h3>
+            <p class="place">{place}</p>
+          </Row>
+        ))
+      }
+    </ol>
+  </section>
 </Base>

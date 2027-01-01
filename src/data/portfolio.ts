@@ -183,15 +183,3 @@ export const education: Study[] = [
     place: 'Daita Madhusudana Sastry Sri Venkateswara Hindu College of Engineering',
   },
 ];
-
-export const courses: Study[] = [
-  { when: '2025', title: 'IGNITE Advanced', place: 'ABB' },
-  { when: '2024', title: 'LandingLens Computer Vision Fundamentals', place: 'LandingAI' },
-  { when: '2019', title: 'Machine Learning', place: 'Coursera' },
-  { when: '2019', title: 'Management in Engineering I', place: 'MITx' },
-  {
-    when: '2019',
-    title: 'Artificial Intelligence: Implications for Business Strategy',
-    place: 'MIT Sloan School of Management',
-  },
-];
