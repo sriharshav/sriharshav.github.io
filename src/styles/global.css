@@ -126,12 +126,25 @@ h3 {
 /* Portfolio */
 
 .intro {
-  max-width: 40rem;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.portrait {
+  flex: none;
+  width: 11rem;
+  height: 11rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .intro h1 {
   margin: 0 0 1.5rem;
-  font-size: clamp(2.125rem, 1.4rem + 3.4vw, 3.375rem);
+  font-size: clamp(2.125rem, 1.4rem + 3.4vw, 3.125rem);
   font-weight: 750;
   line-height: 1.08;
   letter-spacing: -0.035em;
@@ -419,6 +432,16 @@ main > section > h2,
 }
 
 @media (max-width: 36rem) {
+  .intro {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .portrait {
+    width: 7.5rem;
+    height: 7.5rem;
+  }
+
   .site-header {
     padding: 1.5rem 0 2rem;
   }

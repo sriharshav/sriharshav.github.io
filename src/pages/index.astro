@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/profile.jpg';
 import Row from '../components/Row.astro';
 import Timeline from '../components/Timeline.astro';
 import { courses, education, experience, intro, patents, work } from '../data/portfolio';
@@ -12,12 +14,23 @@ const notes = (await getNotes()).slice(0, NOTES_ON_HOME);
 
 <Base>
   <section class="intro">
-    <h1>{intro.headline}</h1>
-    {intro.text.map((paragraph) => <p>{paragraph}</p>)}
-    <p class="intro-links">
-      <a href={SITE.linkedin}>Connect on LinkedIn</a>
-      <a href={SITE.github}>GitHub</a>
-    </p>
+    <Image
+      class="portrait"
+      src={photo}
+      alt={`Portrait of ${SITE.title}`}
+      width={176}
+      height={176}
+      densities={[1, 2]}
+      loading="eager"
+    />
+    <div>
+      <h1>{intro.headline}</h1>
+      {intro.text.map((paragraph) => <p>{paragraph}</p>)}
+      <p class="intro-links">
+        <a href={SITE.linkedin}>Connect on LinkedIn</a>
+        <a href={SITE.github}>GitHub</a>
+      </p>
+    </div>
   </section>
 
   <section id="work">
