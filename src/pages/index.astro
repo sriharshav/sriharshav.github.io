@@ -18,12 +18,13 @@ const notes = (await getNotes()).slice(0, NOTES_ON_HOME);
       class="portrait"
       src={photo}
       alt={`Portrait of ${SITE.title}`}
-      width={176}
-      height={176}
+      width={200}
+      height={200}
       densities={[1, 2]}
       loading="eager"
     />
     <div>
+      <p class="intro-name">Hi, I’m {SITE.shortName}</p>
       <h1>{intro.headline}</h1>
       {intro.text.map((paragraph) => <p>{paragraph}</p>)}
       <p class="intro-links">
