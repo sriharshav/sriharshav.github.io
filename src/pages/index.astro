@@ -33,6 +33,17 @@ const notes = (await getNotes()).slice(0, NOTES_ON_HOME);
     </div>
   </section>
 
+  <dl class="highlights">
+    {
+      intro.highlights.map(({ title, text }) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
   <section id="work">
     <h2>Selected work</h2>
     <ol class="timeline">

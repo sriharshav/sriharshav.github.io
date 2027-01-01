@@ -2,7 +2,7 @@
 export const SITE = {
   title: 'Sriharsha Vardhan Thimmareddy',
   description:
-    'Global R&D Manager at ABB Robotics, working on Physical AI, machine vision and intelligent robotics.',
+    'Industrial AI and robotics leader. Global R&D Manager at ABB Robotics, bringing Physical AI to factories and warehouses.',
   github: 'https://github.com/sriharshav',
   linkedin: 'https://www.linkedin.com/in/sriharshavardhan/',
   timeZone: 'America/Los_Angeles',

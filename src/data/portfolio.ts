@@ -1,10 +1,24 @@
 // Everything on the portfolio page except notes, which come from src/content/notes.
 
 export const intro = {
-  headline: 'I lead R&D that puts AI to work in industrial robots.',
+  headline: 'I lead industrial AI that helps robots see, decide and act.',
   text: [
-    'I’m a Global R&D Manager in ABB Robotics’ Physical AI organization and site lead of its Milpitas R&D center in California. My teams in the US, Europe and Asia turn advances in AI, computer vision and robotics into products that work on real factory and warehouse floors.',
-    'I’ve spent 25 years in industrial automation, from commissioning control systems to building robot vision platforms.',
+    'As Global R&D Manager at ABB Robotics, I set technology strategy and lead teams across the US, Europe and Asia that turn Physical AI into products for real factories and warehouses. I also lead the ABB Robotics R&D center in Milpitas, California.',
+    'That work builds on 25 years in industrial automation, from commissioning control systems on site to creating the vision platform behind robotic item picking.',
+  ],
+  highlights: [
+    {
+      title: 'Physical AI',
+      text: 'I lead R&D for AI Robot Trainer, launched in October 2026 and recognized with an ABB Robotics award for Defining Innovation.',
+    },
+    {
+      title: 'Robotics',
+      text: 'I took robotic item picking from a machine vision platform to a product that launched in 2023.',
+    },
+    {
+      title: 'Global leadership',
+      text: 'I built capability centers across India, Europe and China, and lead R&D teams on three continents.',
+    },
   ],
 };
 
